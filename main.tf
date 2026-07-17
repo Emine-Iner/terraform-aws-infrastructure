@@ -15,7 +15,7 @@ provider "aws" {
 resource "aws_vpc" "main" {
   cidr_block = "10.0.0.0/16"
   tags = {
-    Name = "emine-vpc"
+    Name = "vpc"
   }
 }
 
@@ -24,7 +24,7 @@ resource "aws_subnet" "main" {
   vpc_id     = aws_vpc.main.id
   cidr_block = "10.0.1.0/24"
   tags = {
-    Name = "emine-subnet"
+    Name = "subnet"
   }
 }
 
@@ -47,7 +47,7 @@ resource "aws_security_group" "main" {
   }
 
   tags = {
-    Name = "emine-sg"
+    Name = "sg"
   }
 }
 
@@ -59,6 +59,6 @@ resource "aws_instance" "main" {
   vpc_security_group_ids = [aws_security_group.main.id]
 
   tags = {
-    Name = "emine-ec2"
+    Name = "terraform-ec2"
   }
 }
